@@ -9,6 +9,7 @@ import FaceRecognition from "./components/FaceRecognition/FaceRecognition";
 import SignIn from "./components/SignIn/SignIn";
 import Register from "./components/Register/Register";
 import { Toaster } from 'react-hot-toast';
+import { API_URL } from "./config";
 
 const particlesOptions = {
   particles: {
@@ -80,7 +81,7 @@ class App extends Component {
 
   onPictureSubmit = () => {
     this.setState({ imageUrl: this.state.input });
-    fetch("https://smart-brain-api.cyclic.app/imageurl", {
+    fetch(`${API_URL}/imageurl`, {
       method: "post",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -90,7 +91,7 @@ class App extends Component {
       .then((response) => response.json())
       .then((response) => {
         if (response) {
-          fetch("https://smart-brain-api.cyclic.app/image", {
+          fetch(`${API_URL}/image`, {
             method: "put",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({

@@ -1,5 +1,6 @@
 import React from "react";
 import * as ValidationHelper from "../../util/ValidationHelper";
+import { API_URL } from "../../config";
 import toast from "react-hot-toast";
 
 class Register extends React.Component {
@@ -38,7 +39,7 @@ class Register extends React.Component {
       return "Invalid name";
     }
 
-    fetch("https://smart-brain-api.cyclic.app/register", {
+    fetch(`${API_URL}/register`, {
       method: "post",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({

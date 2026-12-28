@@ -1,6 +1,7 @@
 import React from "react";
 import toast from "react-hot-toast";
 import * as ValidationHelper from "../../util/ValidationHelper";
+import { API_URL } from "../../config";
 
 class SignIn extends React.Component {
   constructor(props) {
@@ -31,7 +32,7 @@ class SignIn extends React.Component {
       return "Invalid password";
     }
 
-    fetch("https://smart-brain-api.cyclic.app/signin", {
+    fetch(`${API_URL}/signin`, {
       method: "post",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
