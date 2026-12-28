@@ -8,7 +8,7 @@ import Particles from "react-tsparticles";
 import FaceRecognition from "./components/FaceRecognition/FaceRecognition";
 import SignIn from "./components/SignIn/SignIn";
 import Register from "./components/Register/Register";
-import { Toaster } from 'react-hot-toast';
+import toast, { Toaster } from 'react-hot-toast';
 import { API_URL } from "./config";
 
 const particlesOptions = {
@@ -35,6 +35,7 @@ const initialState = {
     email: "",
     entries: 0,
     createdAt: "",
+    token: "",
   },
 };
 class App extends Component {
@@ -51,7 +52,8 @@ class App extends Component {
         email: data.email,
         entries: data.entries,
         createdAt: data.createdAt,
-        imageLink: data.imageLink
+        imageLink: data.imageLink,
+        token: data.token,
       },
     });
   };
@@ -93,19 +95,24 @@ class App extends Component {
         if (response) {
           fetch(`${API_URL}/image`, {
             method: "put",
-            headers: { "Content-Type": "application/json" },
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${this.state.user.token}`,
+            },
             body: JSON.stringify({
-              email: this.state.user.email,
               imageLink: this.state.imageUrl,
             }),
           })
-            .then((response) => response.json())
             .then((response) => {
-              if (response !== undefined) {
-                this.setState(
-                  Object.assign(this.state.user, { entries: response.entries })
-                );
+              if (response.status === 401) {
+                this.setState(initialState);
+                toast.error("Please sign in again.");
+                return;
               }
+              if (!response.ok) throw new Error("Unable to update entries");
+              return response.json().then(({ entries }) =>
+                this.setState(({ user }) => ({ user: { ...user, entries } }))
+              );
             })
             .catch(console.log);
         }
