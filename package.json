@@ -4,7 +4,7 @@
   "private": true,
   "homepage": "https://boamusa.github.io/smart-brain-app/",
   "dependencies": {
-    "react": "^18.2.0",
+    "react": "^19.3.1",
     "react-dom": "^18.2.0",
     "react-hot-toast": "^2.4.1",
     "react-particles-js": "^2.7.0",
