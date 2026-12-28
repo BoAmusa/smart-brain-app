@@ -34,7 +34,7 @@ class Register extends React.Component {
       return "Invalid password";
     }
 
-    if (!ValidationHelper.isNameEmpty.test(this.state.name)) {
+    if (!ValidationHelper.isValidName.test(this.state.name)) {
       toast.error("Invalid name!");
       return "Invalid name";
     }
