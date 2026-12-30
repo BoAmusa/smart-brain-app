@@ -17,10 +17,6 @@ updates:
         applies-to: security-updates
         patterns:
           - "*"
-    ignore:
-      # Major bumps are reviewed manually (react-scripts 5 is the last CRA release)
-      - dependency-name: "react-scripts"
-        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: "github-actions"
     directory: "/"

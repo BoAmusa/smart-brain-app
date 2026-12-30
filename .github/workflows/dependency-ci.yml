@@ -22,7 +22,7 @@ jobs:
           node-version: 20
           cache: npm
       - run: npm ci
-      - run: npm test -- --watchAll=false --passWithNoTests
+      - run: npm test -- --passWithNoTests
         env:
           CI: true
       - run: npm run build
@@ -38,8 +38,7 @@ jobs:
           node-version: 20
           cache: npm
       - run: npm ci
-      # Fails on critical only; many remaining findings are CRA build-time transitive deps.
-      - run: npm audit --audit-level=critical
+      - run: npm audit --audit-level=low
       - run: npm audit --omit=dev --audit-level=high
 
   dependency-review:
