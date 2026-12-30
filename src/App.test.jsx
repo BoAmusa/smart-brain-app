@@ -3,9 +3,10 @@ import { createRoot } from "react-dom/client";
 import Particles from "react-tsparticles";
 import App from "./App";
 import Logo from "./components/Logo/Logo";
+import { vi } from "vitest";
 
 // jsdom has no canvas; the real component throws from an async frame after unmount.
-jest.mock("react-tsparticles", () => jest.fn(() => null));
+vi.mock("react-tsparticles", () => ({ default: vi.fn(() => null) }));
 
 it("renders without crashing", () => {
   const div = document.createElement("div");
@@ -59,10 +60,10 @@ describe("updating entries", () => {
 
   beforeEach(async () => {
     global.IS_REACT_ACT_ENVIRONMENT = true;
-    jest.spyOn(console, "log").mockImplementation(() => {});
+    vi.spyOn(console, "log").mockImplementation(() => {});
     // jsdom has no matchMedia, which toasts use to check for reduced motion.
     window.matchMedia = () => ({ matches: false });
-    global.fetch = jest.fn((url) => {
+    global.fetch = vi.fn((url) => {
       if (url.endsWith("/signin")) return reply(200, signedInUser);
       if (url.endsWith("/image")) return imageResponse;
       return reply(400, "unable to work with API");
@@ -81,7 +82,7 @@ describe("updating entries", () => {
     delete global.fetch;
     delete window.matchMedia;
     delete global.IS_REACT_ACT_ENVIRONMENT;
-    jest.restoreAllMocks();
+    vi.restoreAllMocks();
   });
 
   const detect = () =>

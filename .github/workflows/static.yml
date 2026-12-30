@@ -1,4 +1,4 @@
-# Build the CRA app and deploy the build output to GitHub Pages
+# Build the Vite app and deploy the build output to GitHub Pages
 name: Deploy to GitHub Pages
 
 on:
@@ -31,7 +31,7 @@ jobs:
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: build
+          path: dist
 
   deploy:
     needs: build
